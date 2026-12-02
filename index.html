@@ -1,0 +1,94 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Каталог</title>
+<style>
+:root{color-scheme:light;--bg:#fafaf8;--card:#fff;--ink:#111;--mute:#8a8a85;--line:#e6e6e1;--ph:#ecece7;--btn:#111;--btn-ink:#fff;
+box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){color-scheme:dark;--bg:#0f0f0e;--card:#171716;--ink:#f2f2ee;--mute:#85857f;--line:#2a2a27;--ph:#222220;--btn:#f2f2ee;--btn-ink:#111}}
+:root[data-theme="dark"]{color-scheme:dark;--bg:#0f0f0e;--card:#171716;--ink:#f2f2ee;--mute:#85857f;--line:#2a2a27;--ph:#222220;--btn:#f2f2ee;--btn-ink:#111}
+html{scroll-padding-top:env(safe-area-inset-top,0px)}
+*{box-sizing:border-box;margin:0}
+body{background:var(--bg);color:var(--ink);font:400 16px/1.4 Inter,-apple-system,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;min-height:100vh;display:flex;flex-direction:column}
+header,footer{display:flex;justify-content:space-between;align-items:center;padding:28px clamp(20px,5vw,64px)}
+.logo{font-weight:600;letter-spacing:.02em}
+.count{color:var(--mute);font-variant-numeric:tabular-nums;font-size:14px}
+main{flex:1;display:flex;flex-direction:column;justify-content:center;gap:28px;min-width:0}
+h1{font-weight:500;font-size:clamp(28px,4.5vw,52px);letter-spacing:-.02em;padding:0 clamp(20px,5vw,64px)}
+:root{--w:max(240px,calc((100vw - 40px)*.4))}
+.track{display:flex;gap:20px;overflow-x:auto;scroll-snap-type:x mandatory;scroll-behavior:smooth;padding:4px calc((100% - var(--w))/2) 8px;scrollbar-width:none}
+.track::-webkit-scrollbar{display:none}
+.card{container-type:inline-size;flex:0 0 var(--w);scroll-snap-align:center;background:var(--card);border:1px solid var(--line);border-radius:16px;padding:12px;display:flex;flex-direction:column;gap:14px;opacity:.45;transition:opacity .3s}
+.card.on{opacity:1}
+.img{aspect-ratio:4/3;border-radius:10px;background:var(--ph);overflow:hidden}
+.img img{cursor:zoom-in}
+.lb{position:fixed;inset:0;z-index:50;background:rgba(10,10,9,.94);display:none;place-items:center;padding:calc(56px + env(safe-area-inset-top,0px)) 20px calc(20px + env(safe-area-inset-bottom,0px));cursor:zoom-out}
+.lb.open{display:grid}
+.lb img{max-width:100%;max-height:100%;object-fit:contain;border-radius:8px}
+.lbx{position:absolute;top:calc(12px + env(safe-area-inset-top,0px));right:16px;width:44px;height:44px;border-radius:50%;border:1px solid rgba(255,255,255,.25);background:transparent;color:#fff;cursor:pointer;display:grid;place-items:center}
+.lbx svg{width:18px;height:18px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round}
+.img svg,.img img{display:block;width:100%;height:100%;object-fit:cover}
+.card h2{font-size:clamp(16px,1.6vw,22px);font-weight:500;letter-spacing:-.01em;padding:0 4px}
+.logos{min-height:calc(min(140px,28cqw) + 24px);display:flex;align-items:center;gap:10px;padding:0 4px;border-top:1px solid var(--line);border-bottom:1px solid var(--line)}
+.logos i{width:min(140px,28cqw);height:min(140px,28cqw);border-radius:20px;border:1px solid var(--line);display:grid;place-items:center;color:var(--mute)}
+.logos i.lg{background:#fff;border:0;overflow:hidden}
+.logos i.lg img{width:100%;height:100%;object-fit:contain;display:block}
+.logos svg{width:50%;height:50%;fill:none;stroke:currentColor;stroke-width:1.6}
+.btn{margin-top:auto;border:0;border-radius:10px;background:var(--btn);color:var(--btn-ink);font:500 14px/1 inherit;padding:14px;cursor:pointer;transition:opacity .2s}
+.btn:hover{opacity:.82}
+.stage{position:relative}
+.arr{position:absolute;z-index:2;top:calc(4px + 12px + (var(--w) - 24px)*.375 - 24px);width:48px;height:48px;border-radius:50%;border:1px solid var(--line);background:var(--card);color:var(--ink);display:grid;place-items:center;cursor:pointer;box-shadow:0 2px 12px rgba(0,0,0,.08);transition:transform .2s,opacity .2s}
+.arr:hover{transform:scale(1.08)}
+.arr.l{left:clamp(12px,3vw,48px)}.arr.r{right:clamp(12px,3vw,48px)}
+.arr svg{width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+.ctrl{display:flex;gap:10px}
+.ctrl button{width:44px;height:44px;border-radius:50%;border:1px solid var(--line);background:transparent;color:var(--ink);font-size:18px;cursor:pointer;transition:background .2s}
+.ctrl button:hover{background:var(--ph)}
+.bar{height:2px;background:var(--line);flex:1;margin:0 24px;border-radius:2px;overflow:hidden}
+.bar b{display:block;height:100%;width:0;background:var(--ink);transition:width .25s}
+</style>
+</head>
+<body>
+<header><span class="logo">Каталог</span><span class="count" id="cnt">01 / 47</span></header>
+<main>
+<h1>Коллекция из 47 позиций</h1>
+<div class="stage"><button class="arr l" id="prev" aria-label="Назад"><svg viewBox="0 0 24 24"><path d="M15 5l-7 7 7 7"/></svg></button><div class="track" id="track"></div><button class="arr r" id="next" aria-label="Вперёд"><svg viewBox="0 0 24 24"><path d="M9 5l7 7-7 7"/></svg></button></div>
+</main>
+<footer><div class="bar"><b id="bar"></b></div><span class="count">2026</span></footer>
+<div class="lb" id="lb"><button class="lbx" aria-label="Закрыть"><svg viewBox="0 0 24 24"><path d="M5 5l14 14M19 5L5 19"/></svg></button><img alt=""></div>
+<script>
+const SHOW_LOGOS=false;
+const files={"Whiskers": "whiskers", "Daolong": "daolong", "Fang Outpost": "fang-outpost", "Treenan": "treenan", "Tengshe": "tengshe", "Jurassic": "jurassic", "Pharaoh": "pharaoh", "Mystery": "mystery", "Lost Temple": "lost-temple", "Usagi": "usagi", "Boletum": "boletum", "Rigged": "rigged", "Extinction": "extinction", "Pool Party": "pool-party", "Raze": "raze", "Yandi": "yandi", "Shipwreck": "shipwreck", "Orchid": "orchid", "Planet 98": "planet-98", "Ashore": "ashore", "Dreamgrove": "dreamgrove", "Kubo": "kubo", "Obelisk": "obelisk", "Antenna": "antenna", "Eastwood": "eastwood", "Manor Royale": "manor-royale", "Rise": "rise", "Deposit": "deposit", "Crimson": "crimson", "Artemis": "artemis", "Chalk Cliffs": "chalk-cliffs", "Shipment": "shipment", "Paradox": "paradox", "Paladin": "paladin", "Catalyst": "catalyst", "Lectus": "lectus", "Lasagne": "lasagne", "Nostalgia": "nostalgia", "Infinite": "infinite", "Unturned": "unturned", "Archwey": "archwey"};
+const thumb=n=>files[n]?`images/thumbs/${files[n]}.webp`:null;
+const fullSrc=n=>files[n]?`images/full/${files[n]}.webp`:null;
+const lmap={"Tengshe": [7], "Archwey": [4], "Aquarium": [9], "Lasagne": [8, 1, 5], "Manor Royale": [8, 1, 5], "Shipment": [8, 1, 5], "Shipwreck": [8, 1, 5], "Artemis": [8, 1, 5], "Catalyst": [8, 1, 5], "Chalk Cliffs": [8, 1, 5], "Crimson": [8, 1, 5], "Deposit": [8, 1, 5], "Eastwood": [8, 1, 5], "Fort Doon": [8, 1, 5], "Haven": [8, 1, 5], "Holmgang": [8, 1, 5], "Lectus": [8, 1, 5], "Infinite": [6], "Invasion": [6], "Nostalgia": [6], "Paladin": [6], "Paradox": [6], "Pharaoh": [6], "Planet 98": [6], "Raze": [6], "Rise": [6], "Shy Festival": [6], "Unturned": [6], "Yandi": [6], "Dreamgrove": [6], "Kubo": [6], "Obelisk": [6]};
+const names=['Tengshe','Archwey','Lasagne','Manor Royale','Shipment','Shipwreck','Aquarium','Artemis','Catalyst','Chalk Cliffs','Crimson','Deposit','Eastwood','Fort Doon','Haven','Holmgang','Infinite','Invasion','Lectus','Nostalgia','Paladin','Paradox','Pharaoh','Planet 98','Raze','Rise','Shy Festival','Unturned','Yandi','Dreamgrove','Kubo','Obelisk','Antenna','Ashore','Orchid','Mystery','Lost Temple','Usagi','Boletum','Rigged','Extinction','Pool Party','Jurassic','Whiskers','Daolong','Fang Outpost','Treenan'];
+const N=names.length,tones=[['#d9d6cf','#bfb9ad'],['#cfd6d9','#aebcc2'],['#d6d9cf','#b7c0a8'],['#d9cfcf','#c2aaaa']];
+const glyphs=['<circle cx="8" cy="8" r="6"/>','<rect x="2" y="2" width="12" height="12"/>','<path d="M8 2l6 11H2z"/>','<path d="M2 8h12M8 2v12"/>'];
+const t=document.getElementById('track');
+for(let i=0;i<N;i++){
+ const c=tones[i%4],n=String(i+1).padStart(2,'0'),k=i%3+1;
+ let l='';for(const id of (SHOW_LOGOS?(lmap[names[i]]||[]):[]))l+=`<i class="lg"><img src="images/logos/${id}.svg" alt="" loading="lazy"></i>`;
+ const svg=`<svg viewBox="0 0 400 300" preserveAspectRatio="xMidYMid slice"><defs><linearGradient id="g${i}" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="${c[0]}"/><stop offset="1" stop-color="${c[1]}"/></linearGradient></defs><rect width="400" height="300" fill="url(#g${i})"/><circle cx="${120+(i*37)%160}" cy="150" r="56" fill="none" stroke="#fff" stroke-opacity=".6" stroke-width="2"/></svg>`;
+ t.insertAdjacentHTML('beforeend',`<article class="card"><div class="img">${thumb(names[i])?`<img src="${thumb(names[i])}" alt="${names[i]}" loading="lazy" decoding="async">`:svg}</div><h2>${names[i]}</h2><div class="logos">${l}</div><button class="btn">Подробнее</button></article>`);
+}
+const cards=[...t.children],cnt=document.getElementById('cnt'),bar=document.getElementById('bar');
+const step=()=>cards[0].offsetWidth+20;
+const prev=document.getElementById('prev'),next=document.getElementById('next');
+document.getElementById('next').onclick=()=>t.scrollBy({left:step()});
+document.getElementById('prev').onclick=()=>t.scrollBy({left:-step()});
+document.addEventListener('keydown',e=>{if(e.key==='ArrowRight')t.scrollBy({left:step()});if(e.key==='ArrowLeft')t.scrollBy({left:-step()})});
+function upd(){const i=Math.min(N-1,Math.round(t.scrollLeft/step()));cards.forEach((c,j)=>c.classList.toggle('on',j===i));cnt.textContent=String(i+1).padStart(2,'0')+' / '+N;
+ const m=t.scrollWidth-t.clientWidth;prev.style.visibility=i===0?'hidden':'visible';next.style.visibility=i===N-1?'hidden':'visible';bar.style.width=(m>0?Math.max(6,t.scrollLeft/m*100):100)+'%'}
+t.addEventListener('scroll',upd);addEventListener('resize',upd);upd();
+const lb=document.getElementById('lb'),lbi=lb.querySelector('img');
+const closeLb=()=>{lb.classList.remove('open');document.body.style.overflow=''};
+t.addEventListener('click',e=>{const im=e.target.closest('.img img');if(!im)return;lbi.src=fullSrc(im.alt)||im.src;lb.classList.add('open');document.body.style.overflow='hidden'});
+lb.addEventListener('click',closeLb);
+document.addEventListener('keydown',e=>{if(e.key==='Escape')closeLb()},true);
+
+</script>
+</body>
+</html>
